@@ -2,7 +2,7 @@
 
 El visor (`index.html`) tiene pestañas arriba para cambiar de versión. Abre en la V2; `?v=v1` abre la V1.
 
-- **V2 · 12-dic-2026** (vigente): la fogata de la V1 igual (foso, terreno, relleno, banca, espaldar, escalera, ducto enterrado) con el fogón nuevo: doble lámina (inox 3 mm Ø585, HR 2 mm Ø635, borde +35, boca Ø54), remate de 1/4", parrilla en varilla 3/4", malla, tramo vertical del tubo de aire en el centro, estructura de la mesa en tubo 1" (anillos Ø77 y Ø102 ext del rolador) y mesa de teca de ancho parejo R35–R55 a +51. Piezas nuevas generadas con `v2/gen_v2.py` y unidas a la V1 con `v2/build.py`. Sin IFC todavía.
+- **V2 · 12-dic-2026** (vigente): la fogata de la V1 igual (foso, terreno, relleno, banca, espaldar, escalera, ducto enterrado) con el fogón nuevo: doble lámina (inox 3 mm Ø585, HR 2 mm Ø635, borde +35, boca Ø54), remate de 1/4", parrilla en varilla 3/4", malla, tramo vertical del tubo de aire en el centro, estructura de la mesa en tubo 1" (anillos Ø77 y Ø102 ext del rolador) y mesa aprobada el 12/12 (plano Suesca fogata mesa V2): 36 listones de teca a cada 10°, cuña de 5° por lado en la punta interior, R35–R55, a +55,9. Malla en rojo. Piezas nuevas generadas con `v2/gen_v2.py` y unidas a la V1 con `v2/build.py`. Sin IFC todavía.
 - **V1 · 25-oct-2026** (superada): lo que sigue abajo.
 
 ## V1 · Fogata en foso

@@ -34,10 +34,12 @@ R_ANI_INT = 770 / 2 - T1 / 2             # Ø77 exterior
 R_ANI_EXT = 1020 / 2 - T1 / 2            # Ø102 exterior
 R_COL = R_ANI_INT
 COL_ANG = [-120, -60, 0, 60, 120, 180]   # entrada (-90°) queda entre dos columnas
-TECA_TOP = 510                           # mesa +51 (V1 +47, subida 4)
+TECA_TOP = 559                           # mesa +55,9 (plano Suesca fogata mesa V2, aprobado 12/12)
 TECA_E, TECA_A = 18, 80
 MESA_R0, MESA_R1 = 350, 550
-N_MESA = 26
+N_MESA = 36                              # a cada 10°, uno sobre cada viga
+CUNA_R = 514.6                           # la cuña va de la punta (R350) a R514,6; últimos 35 mm rectos
+CUNA_PUNTA = 80 - 2 * 165 * math.tan(math.radians(5))
 DADO = (200, 200, 300)
 REM_MALLA_Z = 420
 
@@ -56,7 +58,7 @@ PARTS = []
 COL = {'Terreno': '#9AA27A', 'Grava': '#BDB7AA', 'Concreto ciclópeo': '#A9A69E', 'Ladrillo tolete': '#A9532F',
        'Concreto (referencia)': '#B9B6AE', 'Teca': '#9A5B2E', 'Acero negro (pintado)': '#3D4246',
        'Hierro HR negro alta temperatura': '#2B2E31', 'Inox 304': '#B9C0C4', 'Hierro parrilla': '#2F3336',
-       'Mortero': '#C9C3B6', 'Malla (material por definir)': '#7D868C', 'Hierro 1/4"': '#4A5055',
+       'Mortero': '#C9C3B6', 'Malla (material por definir)': '#C0392B', 'Hierro 1/4"': '#4A5055',
        'Tubo PVC/acero 2"': '#6B7378', 'Varilla roscada': '#8A9196'}
 
 def v(p):  # IFC mm -> visor m
@@ -312,13 +314,20 @@ add(g, 'Mesa', 'Pantalla', 'Pantalla HR bajo la teca', 'Hierro HR negro alta tem
 g = Geo(); sweep_rect(g, 0, 2*math.pi, MESA_R1, MESA_R1 + 3.2, z_ring_top - 38.1 + TECA_E, TECA_TOP, n=72)
 add(g, 'Mesa', 'Fleje', 'Fleje del borde de la mesa', 'Acero negro (pintado)', 'Platina 1½" × 1/8" rolada', 'Supuesto del 05/12.', ex=(0, 0, 450))
 for k in range(N_MESA):
-    a = 2*math.pi*k/N_MESA + math.pi/N_MESA; ca, sa = math.cos(a), math.sin(a)
+    a = 2*math.pi*k/N_MESA; ca, sa = math.cos(a), math.sin(a)
     def P(r, t, z): return (r*ca - t*sa, r*sa + t*ca, z)
-    g = Geo(); w = TECA_A/2
-    g.hexa([P(MESA_R0, -w, z_ring_top), P(MESA_R1, -w, z_ring_top), P(MESA_R1, w, z_ring_top), P(MESA_R0, w, z_ring_top),
-            P(MESA_R0, -w, TECA_TOP), P(MESA_R1, -w, TECA_TOP), P(MESA_R1, w, TECA_TOP), P(MESA_R0, w, TECA_TOP)])
-    add(g, 'Mesa', 'Listones mesa', f'Listón mesa {k+1}', 'Teca', f'{MESA_R1-MESA_R0} × {TECA_A} × {TECA_E}',
-        f'Ancho parejo (no en cuña). {N_MESA} listones: junta ≈{2*math.pi*MESA_R0/N_MESA - TECA_A:.0f} mm adentro y ≈{2*math.pi*MESA_R1/N_MESA - TECA_A:.0f} mm afuera. Cubierta a +{TECA_TOP/10:g}.',
+    g = Geo(); w0, w1 = CUNA_PUNTA/2, TECA_A/2
+    z0, z1 = z_ring_top, TECA_TOP
+    # dos prismas: cuña (R350 a R514,6) y tramo recto (R514,6 a R550)
+    g.hexa([P(MESA_R0, -w0, z0), P(CUNA_R, -w1, z0), P(CUNA_R, w1, z0), P(MESA_R0, w0, z0),
+            P(MESA_R0, -w0, z1), P(CUNA_R, -w1, z1), P(CUNA_R, w1, z1), P(MESA_R0, w0, z1)],
+           [(0,1),(3,2),(4,5),(7,6),(0,3),(4,7),(0,4),(3,7)])
+    g.hexa([P(CUNA_R, -w1, z0), P(MESA_R1, -w1, z0), P(MESA_R1, w1, z0), P(CUNA_R, w1, z0),
+            P(CUNA_R, -w1, z1), P(MESA_R1, -w1, z1), P(MESA_R1, w1, z1), P(CUNA_R, w1, z1)],
+           [(0,1),(3,2),(4,5),(7,6),(1,2),(5,6),(1,5),(2,6)])
+    sobre = ' Va sobre una viga.' if (k % 6 == 0) else ''
+    add(g, 'Mesa', 'Listones mesa', f'Listón mesa {k+1}', 'Teca', f'{MESA_R1-MESA_R0} × {TECA_A} × {TECA_E} · cuña 5° por lado en la punta',
+        f'Radial a cada 10°. Cuña simétrica de la punta (R350, {CUNA_PUNTA:.0f} mm) hasta R514,6; últimos 35 mm rectos. Junta 10 mm en la cuña y 16 mm en el borde. Cubierta a +{TECA_TOP/10:g}. Plano Suesca fogata mesa V2.{sobre}',
         ex=(0, 0, 600))
 
 # ---------------- banca
