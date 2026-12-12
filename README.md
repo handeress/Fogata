@@ -1,4 +1,11 @@
-# Fogata en foso · v2
+# Fogata en foso · visor V1 y V2
+
+El visor (`index.html`) tiene pestañas arriba para cambiar de versión. Abre en la V2; `?v=v1` abre la V1.
+
+- **V2 · 12-dic-2026** (vigente): fogón de doble lámina (interior inox 3 mm Ø585, exterior HR 2 mm Ø635, borde a +35, boca Ø54), remate de 1/4", parrilla de varilla 3/4", malla, estructura de la mesa en tubo 1" (anillos Ø77 y Ø102 exteriores del rolador, 6 columnas, 6 vigas, remate de malla), mesa de teca de ancho parejo R35–R55 a +51, banca según los planos del 04/12 (7 marcos, 56 + 44 listones, tubos rolados) y foso según Fogata.dwg (muro 45/120, alto 120 / 50, entrada en el lado bajo). Generado con `v2/gen_v2.py`. Sin IFC todavía.
+- **V1 · 25-oct-2026** (superada): lo que sigue abajo.
+
+## V1 · Fogata en foso
 
 Modelo 3D de la fogata en foso: banca perimetral en listones de teca sobre marcos de tubo cuadrado de 4 cm, espaldar inclinado 15° en la mitad alta, fogón de ladrillo refractario y tolete con aire primario desde la parte baja del terreno, cámara de doble combustión, intercambiador para las piernas y mesa tipo barra circular en listones de teca en cuña, apoyada sobre la corona del fogón.
 
