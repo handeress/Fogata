@@ -253,8 +253,10 @@ for i in range(nb):
 g = Geo(); sweep_rect(g, 0, 2*math.pi, ri - 20, ri, PARR_Z - PARR_D/2 - 25, PARR_Z - PARR_D/2, n=48)
 add(g, 'Fogón', 'Parrilla', 'Aro de la parrilla', 'Hierro parrilla', f'Platina 1" × 1/8" rolada Ø{2*ri:.0f}', 'Supuesto: aro que recibe las varillas.', ex=(0, 0, 330))
 
-g = Geo(); rod(g, (0, 0, -250), (0, 0, 90), TUBO_AIRE, 12)
-rod(g, (0, 0, -250), (0, -(R_MURO + 900), -250 - 0.06*(R_MURO+900)), TUBO_AIRE, 12)
+g = Geo(); rod(g, (0, 0, -207), (0, 0, 90), TUBO_AIRE, 12); rod(g, (0, 0, -207), (-140, 0, -207), TUBO_AIRE, 12)
+add(g, 'Aire primario', 'Ducto', 'Tramo vertical del tubo de aire', 'Tubo PVC/acero 2"', 'Ø2" en el centro exacto',
+    'Aún no está hecho: sube en el centro exacto del fogón y empata con el tubo enterrado.', ex=(0, 0, -260))
+g = Geo(); rod(g, (0, 0, -250), (0, -(R_MURO + 900), -250 - 0.06*(R_MURO+900)), TUBO_AIRE, 12)
 add(g, 'Aire primario', 'Ducto', 'Tubo de aire 2"', 'Tubo PVC/acero 2"', 'Ø2" enterrado + tramo vertical en el centro',
     'Enterrado ya construido; sale por el lado bajo. El tramo vertical aún no está hecho y sube en el centro exacto.', ex=(0, 0, -260))
 g = Geo(); sweep_rect(g, 0, 2*math.pi, 0, SOMB_D/2, 95, 100, n=24)

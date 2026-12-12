@@ -2,7 +2,7 @@
 
 El visor (`index.html`) tiene pestañas arriba para cambiar de versión. Abre en la V2; `?v=v1` abre la V1.
 
-- **V2 · 12-dic-2026** (vigente): fogón de doble lámina (interior inox 3 mm Ø585, exterior HR 2 mm Ø635, borde a +35, boca Ø54), remate de 1/4", parrilla de varilla 3/4", malla, estructura de la mesa en tubo 1" (anillos Ø77 y Ø102 exteriores del rolador, 6 columnas, 6 vigas, remate de malla), mesa de teca de ancho parejo R35–R55 a +51, banca según los planos del 04/12 (7 marcos, 56 + 44 listones, tubos rolados) y foso según Fogata.dwg (muro 45/120, alto 120 / 50, entrada en el lado bajo). Generado con `v2/gen_v2.py`. Sin IFC todavía.
+- **V2 · 12-dic-2026** (vigente): la fogata de la V1 igual (foso, terreno, relleno, banca, espaldar, escalera, ducto enterrado) con el fogón nuevo: doble lámina (inox 3 mm Ø585, HR 2 mm Ø635, borde +35, boca Ø54), remate de 1/4", parrilla en varilla 3/4", malla, tramo vertical del tubo de aire en el centro, estructura de la mesa en tubo 1" (anillos Ø77 y Ø102 ext del rolador) y mesa de teca de ancho parejo R35–R55 a +51. Piezas nuevas generadas con `v2/gen_v2.py` y unidas a la V1 con `v2/build.py`. Sin IFC todavía.
 - **V1 · 25-oct-2026** (superada): lo que sigue abajo.
 
 ## V1 · Fogata en foso
